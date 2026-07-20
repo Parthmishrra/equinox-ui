@@ -1,0 +1,87 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+  ============================================================
+  EQUINOX UI — DESIGN TOKENS
+  ============================================================
+  Defined as CSS custom properties (not hardcoded Tailwind
+  values) so they can be:
+
+  1. Changed at runtime (e.g. a "theme switcher" in the lab UI)
+     without a rebuild — the lab's PropsPanel can literally do
+     `document.documentElement.style.setProperty('--radius-brand', '4px')`.
+  2. Consumed by both CSS and Tailwind via the theme bridge in
+     tailwind.config.ts.
+  3. Swapped per-brand by overriding this single block — no
+     component code changes required.
+
+  Colors are stored as space-separated RGB triplets (not hex)
+  so Tailwind's opacity modifiers (e.g. bg-primary/50) keep working.
+  ============================================================
+*/
+:root {
+  /* --- Color tokens --- */
+  --color-primary: 79 70 229;           /* indigo-600 */
+  --color-primary-foreground: 255 255 255;
+  --color-surface: 255 255 255;
+  --color-surface-foreground: 17 24 39;
+  --color-border: 229 231 235;
+  --color-danger: 220 38 38;            /* red-600, used for destructive actions */
+
+  /* --- Shape tokens --- */
+  --radius-brand: 0.75rem;              /* the signature "rounded" feel of the system */
+  --radius-sm: 0.375rem;
+
+  /* --- Spacing tokens --- */
+  --space-modal-padding: 1.5rem;
+
+  /* --- Motion tokens --- */
+  --duration-fast: 150ms;
+  --easing-standard: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* --- Typography tokens --- */
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Dark mode override — same token names, new values.
+   Components reference the token, never the raw value, so they
+   never need to know which theme is active. */
+.dark {
+  --color-surface: 17 24 39;
+  --color-surface-foreground: 243 244 246;
+  --color-border: 55 65 81;
+}
+
+/*
+  Performance + accessibility checklist item: respect the user's
+  OS-level motion preference. This is a global, one-line rule that
+  covers every animated component in the lab.
+*/
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/*
+  Accessibility checklist item: a visible, high-contrast focus ring
+  for keyboard users, applied consistently instead of per-component.
+  Uses :focus-visible so mouse clicks don't trigger it, only keyboard/AT.
+*/
+:focus-visible {
+  outline: 2px solid rgb(var(--color-primary));
+  outline-offset: 2px;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: rgb(var(--color-surface));
+  color: rgb(var(--color-surface-foreground));
+}

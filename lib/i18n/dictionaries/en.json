@@ -1,0 +1,20 @@
+{
+  "nav": {
+    "home": "Home",
+    "components": "Components",
+    "github": "GitHub"
+  },
+  "home": {
+    "title": "Equinox UI",
+    "subtitle": "An accessible, design-token-driven component lab.",
+    "description": "Every component here ships with typed props, keyboard support, and an automated accessibility check. Pick one below to inspect it live."
+  },
+  "modal": {
+    "title": "Delete project",
+    "body": "This action cannot be undone. This will permanently delete the project and remove all of its data.",
+    "confirm": "Delete",
+    "cancel": "Cancel",
+    "closeLabel": "Close dialog",
+    "openTrigger": "Open modal"
+  }
+}
